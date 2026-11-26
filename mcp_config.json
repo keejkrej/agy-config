@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "paper": {
+      "command": "paper",
+      "args": [
+        "mcp"
+      ]
+    },
+    "ambient": {
+      "serverUrl": "http://127.0.0.1:8765/mcp"
+    },
+    "mobbin": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://api.mobbin.com/mcp"
+      ]
+    },
+    "browse": {
+      "command": "browse",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
