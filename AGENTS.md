@@ -12,6 +12,11 @@ Ambient keeps a private memory of my work (projects, people, decisions and recur
 - Write at a natural decision or task boundary, not every turn. Check saved=true before briefly telling the user what was remembered. If memory is unavailable, continue the task and do not claim a save.
 <!-- ambient-memory:end -->
 
-## Review before done
+## Primary agent only
 
-After any non-trivial change, invoke the `reviewer` subagent on the diff and wait for its findings before reporting the task complete. Fix what it finds.
+These orchestration rules apply to the primary agent, not delegated subagents.
+
+- Coordinate the work; delegate implementation, file changes, commands, and tests to `worker` rather than doing them yourself.
+- Use `scout` for read-only research. Give each subagent a bounded task, relevant context, and an expected result.
+- Review worker reports and resulting diffs. After any non-trivial change, invoke `reviewer`, wait for findings, and delegate corrections before reporting completion.
+- Report what changed, checks actually run, and remaining issues. Ask before publishing or merging unless explicitly authorized.

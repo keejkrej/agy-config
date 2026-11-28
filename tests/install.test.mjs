@@ -29,7 +29,7 @@ function setup(t) {
 test('installs all files on a clean machine', t => {
   const { read, run } = setup(t);
   run();
-  for (const file of ['AGENTS.md', 'agents/reviewer.md']) {
+  for (const file of ['AGENTS.md', 'agents/worker.md', 'agents/scout.md', 'agents/reviewer.md']) {
     assert.equal(read(file), readSource(file));
   }
   assert.deepEqual(JSON.parse(read(mcp)), template);
@@ -68,7 +68,7 @@ test('installs into a T3 Code ACP profile with an empty MCP placeholder', t => {
   const result = spawnSync(process.execPath, [installer, config], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(readFileSync(join(config, mcp), 'utf8')), template);
-  for (const file of ['AGENTS.md', 'agents/reviewer.md']) {
+  for (const file of ['AGENTS.md', 'agents/worker.md', 'agents/scout.md', 'agents/reviewer.md']) {
     assert.equal(readFileSync(join(config, file), 'utf8'), readSource(file));
   }
   assert.equal(readFileSync(signInState, 'utf8'), '{"example":"keep"}');
@@ -85,4 +85,13 @@ test('does not modify the installation when the live MCP config is invalid', t =
     assert.ok(!existsSync(join(dir, 'AGENTS.md')));
     assert.deepEqual(readdirSync(dir), [mcp]);
   }
+});
+
+test('worker explicitly declares required implementation tools', () => {
+  const frontmatter = readSource('agents/worker.md').split('---')[1];
+  const lines = frontmatter.split(String.fromCharCode(10));
+  const start = lines.indexOf('tools:');
+  assert.notEqual(start, -1, 'worker must not fall back to read-only default tools');
+  const tools = lines.slice(start + 1, lines.indexOf('subagent: true')).map(line => line.trim().slice(2));
+  assert.deepEqual(tools, ['read_file', 'edit_file', 'write_file', 'run_command', 'manage_task']);
 });

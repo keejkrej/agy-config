@@ -4,7 +4,9 @@ Portable user configuration for [Google Antigravity CLI](https://antigravity.goo
 
 | Source | Installed under `~/.gemini/config/` |
 | --- | --- |
-| `AGENTS.md` | `AGENTS.md` — auto-loaded Ambient memory and review instructions |
+| `AGENTS.md` | `AGENTS.md` — auto-loaded Ambient memory and primary-only orchestration |
+| `agents/worker.md` | `agents/worker.md` — implementation and validation |
+| `agents/scout.md` | `agents/scout.md` — read-only research (prompt restriction) |
 | `agents/reviewer.md` | `agents/reviewer.md` — independent reviewer with file/search tools and a sandboxed shell, instructed not to edit |
 | `mcp_config.json` | `mcp_config.json` — merges paper, ambient, mobbin, and browse |
 
@@ -16,7 +18,7 @@ MCP server. Set `AGY_CONFIG_DIR` to install to a different destination for testi
 (or use `-ConfigDir` in PowerShell). Antigravity still discovers its config in the
 standard location.
 
-The installer copies the instruction and reviewer files, replaces the four managed
+The installer copies the instruction and role files, replaces the four managed
 MCP entries, and preserves other servers and top-level settings. Changed files
 are backed up as `*.bak.<timestamp>`; identical installs don't create backups.
 An empty MCP file is accepted as an Antigravity placeholder. Otherwise, invalid
@@ -28,7 +30,7 @@ Plain `agy acp` uses the same config as the CLI unless the client passes
 `--gemini-dir <profile>`, in which case it reads `<profile>/config/`.
 [T3 Code](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-antigravity.md)
 uses an isolated profile per provider instance. Its rule sync does not copy this repo's
-terminal `config/AGENTS.md`, reviewer, or MCP settings into that profile.
+terminal `config/AGENTS.md`, roles, or MCP settings into that profile.
 
 After enabling and signing into Antigravity in T3 Code, find your instance's profile
 directory under `~/.t3/userdata/providers/antigravity/` on the machine running the
@@ -45,7 +47,7 @@ AGY_CONFIG_DIR="$HOME/.t3/userdata/providers/antigravity/<profile-id>/config" ba
 ./install.ps1 -ConfigDir "$HOME/.t3/userdata/providers/antigravity/<profile-id>/config"
 ```
 
-This updates the rules, reviewer, and MCP config (with backups as needed), not the
+This updates the rules, roles, and MCP config (with backups as needed), not the
 profile's authentication or session history. T3 Code's root-level `AGENTS.md` and
 `GEMINI.md` sync is separate, and those files can add instructions alongside this
 config. Re-run for any other instance you want to configure. Start a new Antigravity
@@ -71,3 +73,20 @@ Other global and workspace rules can also be loaded alongside these.
   extension in your Chrome-family browser.
 
 Run `node --test tests/install.test.mjs` to test the installer without touching your live config.
+
+## Delegation
+
+The primary agent coordinates worker implementation, scout read-only research,
+and reviewer checks before completion. These are prompt-only responsibilities;
+the primary-only orchestration section does not apply to delegated agents.
+Worker explicitly declares read, edit, write, command, and task-management tools;
+omitting tools would grant only read-only defaults. Scout uses the existing reviewer's file/search/
+sandboxed-shell tool list, but its no-write rule is a prompt restriction, not
+capability enforcement. Reviewer can run checks but remains instructed not to edit.
+
+For a prompt-only update to an existing installation, back up changed files and
+copy only `AGENTS.md`, `agents/worker.md`, `agents/scout.md`, and
+`agents/reviewer.md` into its documented config directory. Do not run the full
+installer for this mode: it also updates managed MCP entries. Preserve live
+`config.json`, `mcp_config.json`, authentication, and machine-specific files.
+Verify the intended config directory is already in use before copying.
