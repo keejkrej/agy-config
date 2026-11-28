@@ -42,7 +42,7 @@ try {
   // Replace managed entries as units, so stale fields from a different
   // transport don't survive. Keep every other server and top-level setting.
   const merged = { ...current, mcpServers: { ...current.mcpServers, ...template.mcpServers } };
-  const files = ['AGENTS.md', 'agents/reviewer.md'].map(file =>
+  const files = ['AGENTS.md', 'agents/worker.md', 'agents/scout.md', 'agents/reviewer.md'].map(file =>
     [resolve(target, file), readFileSync(resolve(source, file))]
   );
 
