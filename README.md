@@ -64,7 +64,7 @@ The [global rules](https://antigravity.google/docs/rules?tab=cli) and
 Other global and workspace rules can also be loaded alongside these.
 
 - **paper**: Requires Paper Desktop and `paper` on PATH (typically `~/.paper/bin`).
-- **ambient**: Requires the Ambient desktop app running on `http://127.0.0.1:8765/mcp`.
+- **ambient**: Requires Ambient Desktop (Rune) running and `ambient` on PATH (`ambient mcp` over stdio).
 - **mobbin**: Uses `npx -y mcp-remote https://api.mobbin.com/mcp`. On Windows, use
   a spawnable `npx` executable (for example, a mise shim), not just `npx.cmd`.
   The first connection may open a browser for OAuth; the cache in `~/.mcp-auth`
